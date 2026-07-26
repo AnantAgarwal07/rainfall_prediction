@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-powered precipitation prediction system using ERA5 climate data. Predict rainfall intensity and get safety precautions for southern India.">
+    <title>RainCast AI — Precipitation Prediction & Safety System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Rain Effect Canvas -->
+    <canvas id="rainCanvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="nav-icon">🌧️</span>
+            <span class="nav-title">RainCast <span class="ai-badge">AI</span></span>
+        </div>
+        <div class="nav-links">
+            <a href="#prediction" class="nav-link active">Predict</a>
+            <a href="#model-info" class="nav-link">Model</a>
+            <a href="#about" class="nav-link">About</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Powered by ERA5 Climate Data</div>
+            <h1 class="hero-title">
+                Predict <span class="gradient-text">Precipitation</span>
+                <br>Before It Strikes
+            </h1>
+            <p class="hero-subtitle">
+                Advanced ML models trained on 15+ years of ECMWF ERA5 reanalysis data 
+                covering southern India. Input atmospheric parameters and get instant 
+                precipitation forecasts with safety recommendations.
+            </p>
+            <a href="#prediction" class="hero-cta">
+                <span>Start Predicting</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                </svg>
+            </a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-samples">—</div>
+                <div class="stat-label">Training Samples</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-r2">—</div>
+                <div class="stat-label">Model R² Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-features">5</div>
+                <div class="stat-label">Input Features</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Prediction Section -->
+    <section class="section" id="prediction">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Precipitation <span class="gradient-text">Prediction</span></h2>
+                <p class="section-desc">Enter the atmospheric parameters below to predict total precipitation and receive safety recommendations.</p>
+            </div>
+
+            <div class="prediction-grid">
+                <!-- Input Form -->
+                <div class="glass-card input-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <span class="card-icon">📊</span>
+                            Input Parameters
+                        </h3>
+                        <p class="card-desc">Adjust atmospheric values to predict precipitation</p>
+                    </div>
+                    
+                    <form id="predictionForm" class="prediction-form">
+                        <div class="input-group">
+                            <label for="u10" class="input-label">
+                                <span class="label-text">U-Wind Component (u10)</span>
+                                <span class="label-unit">m/s</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="range" id="u10_slider" class="slider" min="-15" max="15" step="0.1" value="0">
+                                <input type="number" id="u10" class="number-input" step="0.1" value="0" required>
+                            </div>
+                            <p class="input-hint">East-west wind at 10m height. Negative = westward, Positive = eastward</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="v10" class="input-label">
+                                <span class="label-text">V-Wind Component (v10)</span>
+                                <span class="label-unit">m/s</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="range" id="v10_slider" class="slider" min="-15" max="15" step="0.1" value="0">
+                                <input type="number" id="v10" class="number-input" step="0.1" value="0" required>
+                            </div>
+                            <p class="input-hint">North-south wind at 10m height. Negative = southward, Positive = northward</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hcc" class="input-label">
+                                <span class="label-text">High Cloud Cover (hcc)</span>
+                                <span class="label-unit">0–1</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="range" id="hcc_slider" class="slider" min="0" max="1" step="0.01" value="0.5">
+                                <input type="number" id="hcc" class="number-input" min="0" max="1" step="0.01" value="0.5" required>
+                            </div>
+                            <p class="input-hint">Fraction of sky covered by high-altitude clouds (cirrus, etc.)</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lcc" class="input-label">
+                                <span class="label-text">Low Cloud Cover (lcc)</span>
+                                <span class="label-unit">0–1</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="range" id="lcc_slider" class="slider" min="0" max="1" step="0.01" value="0.5">
+                                <input type="number" id="lcc" class="number-input" min="0" max="1" step="0.01" value="0.5" required>
+                            </div>
+                            <p class="input-hint">Fraction of sky covered by low-altitude clouds (stratus, cumulus)</p>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="lsrr_mean" class="input-label">
+                                <span class="label-text">Large-Scale Rain Rate (lsrr)</span>
+                                <span class="label-unit">kg/m²·s</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="range" id="lsrr_mean_slider" class="slider" min="0" max="0.005" step="0.00001" value="0.0001">
+                                <input type="number" id="lsrr_mean" class="number-input" min="0" step="0.00001" value="0.0001" required>
+                            </div>
+                            <p class="input-hint">Rate of large-scale (non-convective) rainfall</p>
+                        </div>
+
+                        <button type="submit" class="predict-btn" id="predictBtn">
+                            <span class="btn-text">Predict Precipitation</span>
+                            <span class="btn-loader" id="btnLoader"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Results Panel -->
+                <div class="results-panel">
+                    <!-- Precipitation Gauge -->
+                    <div class="glass-card result-card" id="resultCard">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="card-icon">🎯</span>
+                                Prediction Result
+                            </h3>
+                        </div>
+                        
+                        <div class="result-placeholder" id="resultPlaceholder">
+                            <div class="placeholder-icon">☁️</div>
+                            <p>Enter parameters and click <strong>Predict</strong> to see results</p>
+                        </div>
+
+                        <div class="result-content hidden" id="resultContent">
+                            <div class="precipitation-gauge">
+                                <div class="gauge-ring">
+                                    <svg viewBox="0 0 200 200" class="gauge-svg">
+                                        <circle cx="100" cy="100" r="85" class="gauge-bg" />
+                                        <circle cx="100" cy="100" r="85" class="gauge-fill" id="gaugeFill" />
+                                    </svg>
+                                    <div class="gauge-center">
+                                        <div class="gauge-value" id="gaugeValue">0.0</div>
+                                        <div class="gauge-unit">mm/day</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="risk-badge" id="riskBadge">
+                                <span class="risk-icon" id="riskIcon">☀️</span>
+                                <span class="risk-category" id="riskCategory">Safe</span>
+                            </div>
+
+                            <div class="risk-description" id="riskDescription"></div>
+                        </div>
+                    </div>
+
+                    <!-- Precautions Card -->
+                    <div class="glass-card precaution-card hidden" id="precautionCard">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="card-icon">🛡️</span>
+                                Safety Precautions
+                            </h3>
+                        </div>
+                        <ul class="precaution-list" id="precautionList">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Info Section -->
+    <section class="section section-dark" id="model-info">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Model <span class="gradient-text">Performance</span></h2>
+                <p class="section-desc">Trained on ERA5 reanalysis data covering June–September (2010–2026) for Kerala & southern India.</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">📐</div>
+                    <div class="metric-value" id="metric-rmse">—</div>
+                    <div class="metric-label">RMSE (mm)</div>
+                    <div class="metric-desc">Root Mean Squared Error</div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">📏</div>
+                    <div class="metric-value" id="metric-mae">—</div>
+                    <div class="metric-label">MAE (mm)</div>
+                    <div class="metric-desc">Mean Absolute Error</div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">🎯</div>
+                    <div class="metric-value" id="metric-r2">—</div>
+                    <div class="metric-label">R² Score</div>
+                    <div class="metric-desc">Coefficient of Determination</div>
+                </div>
+                <div class="glass-card metric-card">
+                    <div class="metric-icon">🏆</div>
+                    <div class="metric-value" id="metric-model">—</div>
+                    <div class="metric-label">Best Model</div>
+                    <div class="metric-desc">Auto-selected by performance</div>
+                </div>
+            </div>
+
+            <!-- Feature Importance -->
+            <div class="glass-card importance-card">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <span class="card-icon">📊</span>
+                        Feature Importance
+                    </h3>
+                    <p class="card-desc">Relative contribution of each atmospheric parameter to precipitation prediction</p>
+                </div>
+                <div class="importance-bars" id="importanceBars">
+                    <p class="loading-text">Loading model info...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">About <span class="gradient-text">RainCast AI</span></h2>
+                <p class="section-desc">Understanding the system behind the predictions</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="glass-card about-card">
+                    <div class="about-icon">🌍</div>
+                    <h3>Data Source</h3>
+                    <p>ERA5 reanalysis data from ECMWF's Copernicus Climate Data Store, covering southern India (8–18°N, 73–78°E) from 2010 to 2026.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-icon">🤖</div>
+                    <h3>ML Models</h3>
+                    <p>Ensemble of XGBoost and Random Forest regressors, with the best model auto-selected based on R² performance on the test set.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-icon">⚠️</div>
+                    <h3>Risk Classification</h3>
+                    <p>Precipitation levels are classified using India Meteorological Department (IMD) standards, from Light Rain to Extremely Heavy Rain.</p>
+                </div>
+                <div class="glass-card about-card">
+                    <div class="about-icon">🛡️</div>
+                    <h3>Safety First</h3>
+                    <p>Context-aware precautions are generated based on predicted precipitation intensity, helping communities prepare for extreme weather.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="nav-icon">🌧️</span>
+                    <span>RainCast AI</span>
+                </div>
+                <p class="footer-text">Built with ERA5 data from Copernicus Climate Data Store (ECMWF)</p>
+                <p class="footer-text">Precipitation classification based on IMD standards</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

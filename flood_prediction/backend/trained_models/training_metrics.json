@@ -1,0 +1,174 @@
+{
+  "xgb_atmospheric": {
+    "accuracy": 0.6931,
+    "roc_auc": 0.8051,
+    "feature_group": "atmospheric",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover"
+    ]
+  },
+  "rf_atmospheric": {
+    "accuracy": 0.696,
+    "roc_auc": 0.8056,
+    "feature_group": "atmospheric",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover"
+    ]
+  },
+  "xgb_precipitation": {
+    "accuracy": 0.7905,
+    "roc_auc": 0.8847,
+    "feature_group": "precipitation",
+    "features": [
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6"
+    ]
+  },
+  "rf_precipitation": {
+    "accuracy": 0.7919,
+    "roc_auc": 0.8791,
+    "feature_group": "precipitation",
+    "features": [
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6"
+    ]
+  },
+  "xgb_temporal": {
+    "accuracy": 0.5719,
+    "roc_auc": 0.5929,
+    "feature_group": "temporal",
+    "features": [
+      "day_of_year",
+      "month",
+      "hour"
+    ]
+  },
+  "rf_temporal": {
+    "accuracy": 0.5719,
+    "roc_auc": 0.5927,
+    "feature_group": "temporal",
+    "features": [
+      "day_of_year",
+      "month",
+      "hour"
+    ]
+  },
+  "xgb_spatial": {
+    "accuracy": 0.735,
+    "roc_auc": 0.7673,
+    "feature_group": "spatial",
+    "features": [
+      "lat",
+      "lon"
+    ]
+  },
+  "rf_spatial": {
+    "accuracy": 0.702,
+    "roc_auc": 0.8186,
+    "feature_group": "spatial",
+    "features": [
+      "lat",
+      "lon"
+    ]
+  },
+  "xgb_atmo_precip": {
+    "accuracy": 0.7972,
+    "roc_auc": 0.8982,
+    "feature_group": "atmo_precip",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover",
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6"
+    ]
+  },
+  "rf_atmo_precip": {
+    "accuracy": 0.7998,
+    "roc_auc": 0.8933,
+    "feature_group": "atmo_precip",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover",
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6"
+    ]
+  },
+  "xgb_all": {
+    "accuracy": 0.817,
+    "roc_auc": 0.9226,
+    "feature_group": "all",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover",
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6",
+      "day_of_year",
+      "month",
+      "hour",
+      "lat",
+      "lon",
+      "wind_rolling_6"
+    ]
+  },
+  "rf_all": {
+    "accuracy": 0.8087,
+    "roc_auc": 0.9104,
+    "feature_group": "all",
+    "features": [
+      "wind_speed",
+      "wind_direction",
+      "hcc",
+      "lcc",
+      "total_cloud_cover",
+      "lsrr_mean",
+      "tp_sum_mm",
+      "tp_lag_1",
+      "tp_lag_2",
+      "tp_rolling_6",
+      "lsrr_rolling_6",
+      "day_of_year",
+      "month",
+      "hour",
+      "lat",
+      "lon",
+      "wind_rolling_6"
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "accuracy": 0.5719,
+  "roc_auc": 0.5927,
+  "feature_group": "temporal",
+  "features": [
+    "day_of_year",
+    "month",
+    "hour"
+  ]
+}

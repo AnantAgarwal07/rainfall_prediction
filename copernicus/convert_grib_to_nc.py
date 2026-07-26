@@ -12,8 +12,8 @@ import xarray as xr
 import os
 import sys
 
-GRIB_PATH = r"D:\agentic ai\54441459f2e553f1709def223543b8d.grib"
-NC_PATH = r"D:\agentic ai\copernicus\data\54441459f2e553f1709def223543b8d.nc"
+GRIB_PATH = r"D:\agentic ai\copernicus\data\September_Data.grib"
+NC_PATH = r"D:\agentic ai\copernicus\data\September.nc"
 
 def convert_grib_to_netcdf(grib_path: str, nc_path: str) -> None:
     if not os.path.isfile(grib_path):

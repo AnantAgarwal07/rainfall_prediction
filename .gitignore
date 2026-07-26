@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Large Datasets
+*.nc
+*.grib
+*.idx
+
+# Large Models
+*.pkl
+flood_prediction/website/models/rf_regressor.pkl
+flood_prediction/website/models/*.json
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,8 @@
+[
+  "lsrr_mean",
+  "tp_sum_mm",
+  "tp_lag_1",
+  "tp_lag_2",
+  "tp_rolling_6",
+  "lsrr_rolling_6"
+]

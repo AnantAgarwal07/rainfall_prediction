@@ -1,0 +1,19 @@
+[
+  "wind_speed",
+  "wind_direction",
+  "hcc",
+  "lcc",
+  "total_cloud_cover",
+  "lsrr_mean",
+  "tp_sum_mm",
+  "tp_lag_1",
+  "tp_lag_2",
+  "tp_rolling_6",
+  "lsrr_rolling_6",
+  "day_of_year",
+  "month",
+  "hour",
+  "lat",
+  "lon",
+  "wind_rolling_6"
+]

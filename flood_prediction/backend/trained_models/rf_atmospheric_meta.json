@@ -1,0 +1,12 @@
+{
+  "accuracy": 0.696,
+  "roc_auc": 0.8056,
+  "feature_group": "atmospheric",
+  "features": [
+    "wind_speed",
+    "wind_direction",
+    "hcc",
+    "lcc",
+    "total_cloud_cover"
+  ]
+}

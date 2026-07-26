@@ -1,0 +1,9 @@
+{
+  "accuracy": 0.702,
+  "roc_auc": 0.8186,
+  "feature_group": "spatial",
+  "features": [
+    "lat",
+    "lon"
+  ]
+}

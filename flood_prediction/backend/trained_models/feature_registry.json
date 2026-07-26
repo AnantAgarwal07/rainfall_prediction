@@ -1,0 +1,58 @@
+{
+  "atmospheric": [
+    "wind_speed",
+    "wind_direction",
+    "hcc",
+    "lcc",
+    "total_cloud_cover"
+  ],
+  "precipitation": [
+    "lsrr_mean",
+    "tp_sum_mm",
+    "tp_lag_1",
+    "tp_lag_2",
+    "tp_rolling_6",
+    "lsrr_rolling_6"
+  ],
+  "temporal": [
+    "day_of_year",
+    "month",
+    "hour"
+  ],
+  "spatial": [
+    "lat",
+    "lon"
+  ],
+  "atmo_precip": [
+    "wind_speed",
+    "wind_direction",
+    "hcc",
+    "lcc",
+    "total_cloud_cover",
+    "lsrr_mean",
+    "tp_sum_mm",
+    "tp_lag_1",
+    "tp_lag_2",
+    "tp_rolling_6",
+    "lsrr_rolling_6"
+  ],
+  "all": [
+    "wind_speed",
+    "wind_direction",
+    "hcc",
+    "lcc",
+    "total_cloud_cover",
+    "lsrr_mean",
+    "tp_sum_mm",
+    "tp_lag_1",
+    "tp_lag_2",
+    "tp_rolling_6",
+    "lsrr_rolling_6",
+    "day_of_year",
+    "month",
+    "hour",
+    "lat",
+    "lon",
+    "wind_rolling_6"
+  ]
+}
